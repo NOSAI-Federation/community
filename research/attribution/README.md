@@ -1,6 +1,6 @@
 # Attribution when AI agents reuse open source work: proposals and experiments
 
-Status: working record of discussion [#14](https://github.com/NOSAI-Federation/community/discussions/14). Everything below is a proposal by the person named, linked to the comment where they made it. Nothing here is agreed. This is shared Federation research, not the specification of any one project. A proposal moves to "agreed" only through a decision the group takes, and that decision is linked when it happens.
+Status: working record of discussion [#14](https://github.com/NOSAI-Federation/community/discussions/14). This document records participant proposals, published inventories and reported experiment results. It attributes each contribution and links to its source. Recording a proposal or result here does not establish Federation agreement or independent verification. Any agreed position will link to the group's decision.
 
 Corrections are welcome by pull request. If your proposal is described wrongly, change it here and link your comment.
 
@@ -12,7 +12,8 @@ Corrections are welcome by pull request. If your proposal is described wrongly, 
 | @nutstrut (Default Settlement) | A shared fixture index: producer, immutable inputs, claim under evaluation, expected observations, trust assumptions, and independently produced consumer results | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20409459) |
 | @kenneives (AgentAvow) | What an artifact-to-source attestation carries today: artifact digest, linked repository and commit, the provenance binding, the point in time, and the evidence anchors used | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20409184) |
 | @zhaoxinghua09-cell (UIBC) | How a claim is carried (emitted, inferable, referenced, from the vocabulary's proposed `crosswalk_evidence_states`) and who observed it: an agent's own source log is a declaration, a dependency file is an artifact the project carries, a similarity hit is a candidate the reviewer computed | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20405807) |
-| @ogasurfproject-jpg (HORIZON SHIELD) | The hash of a record anchored to a public chain, giving an order in time and nothing about use | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20406788) |
+| @ogasurfproject-jpg (HORIZON SHIELD) | The hash of a record anchored to a public chain, so that anyone can check later that the text existed by a certain time. It gives an order in time and does not show that one work used another | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20406788) |
+| @ogasurfproject-jpg (HORIZON SHIELD) | A declaration record for each inventory: who declares it, the file hash, size, version and URL, when it was declared, which declaration it supersedes, what it establishes and what it does not | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20418095) |
 | @b7n0de (proofbundle) | A signed receipt that reports which checks passed, what was not checked, and what the receipt cannot establish | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20408458) |
 
 ## 2. Proposed evidence states
@@ -22,8 +23,11 @@ Corrections are welcome by pull request. If your proposal is described wrongly, 
 - **Consulted, declared, verified** (@eddyflores100-lang, [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20407169)).
 - **Four separate questions** (@nutstrut, [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20407227)): is the evidence authentic, does it correspond to the specific claim, what does it establish, and what remains unestablished.
 - **Contradicted is not the same as insufficient** (@nutstrut, [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20408301)). Evidence that contradicts a claim and evidence that is not enough to evaluate it are kept apart.
+- **Assessment outcomes** (@zhaoxinghua09-cell, [model v0.1](https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/1fa2a3f526ee2bddce66c62a74ba603a548b757c/attribution-evidence-model.md)). Six proposed outcomes are `not_assessed`, `no_candidate`, `candidate_for_review`, `relation_supported`, `refuted` and `disputed`, with the evidence basis, observer, scope and validity recorded for each item.
 
 ## 3. Proposed negative controls
+
+@zhaoxinghua09-cell also published [14 negative control cases](https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/1fa2a3f526ee2bddce66c62a74ba603a548b757c/negative-controls.md). Its author states that no attribution bot has been run against them yet.
 
 | Control | Proposed by |
 |---|---|
@@ -40,29 +44,34 @@ Corrections are welcome by pull request. If your proposal is described wrongly, 
 | A correctly signed and timestamped attribution statement that cites the wrong upstream revision, where the claimed function exists only in a later one | @nutstrut, [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20407227) | Run by AliceLabs with synthetic revisions and timestamps: six cases, three local verifiers, 18 checks, reported [here](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20407747). Independent consumer runs below |
 | A published artifact that matches its source revision while that revision does not support a separate attribution claim | @nutstrut, [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20408312), with a public AgentAvow example from @kenneives, [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20409184) | Proposed |
 | A project's declared inventory recorded in a signed receipt or an anchored record, where the signature or the time order does not make the inventory true or complete | @b7n0de, [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20408458), and @ogasurfproject-jpg, [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20406788) | Proposed |
+| A correctly timestamped declaration that a later correction supersedes, where neither timestamp makes the underlying claim accurate | @nutstrut, [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20424921) | Proposed |
 
 ## 5. Inventories
 
 | Project | State | Source |
 |---|---|---|
-| APS | Published, version 1 | [inventory](https://github.com/agent-passport-system/agent-passport-system/blob/7a2132f886d0425901ae7d60da8e5ae0e3f2326a/docs/attribution/APS-ATTRIBUTION-INVENTORY-v1.md), [post](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20408986) |
-| UIBC | Offered, including links its author cannot establish | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20405807) |
+| APS | Published, version 1, self-declared | [inventory](https://github.com/agent-passport-system/agent-passport-system/blob/7a2132f886d0425901ae7d60da8e5ae0e3f2326a/docs/attribution/APS-ATTRIBUTION-INVENTORY-v1.md), [post](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20408986) |
+| UIBC | Published, version 0.1, self-declared, with a section on what its author cannot establish | [inventory](https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/1fa2a3f526ee2bddce66c62a74ba603a548b757c/uibc-provenance-inventory.md), [post](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20421622) |
 | HORIZON SHIELD | Offered | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20406788) |
 | proofbundle | Offered | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20408458) |
+| REMORA | Dated list of its own provenance work, posted by its author | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20410693) |
 
 ## 6. Open questions for the group
 
 - Which field names and evidence states to adopt, and when. Two participants asked to start from concrete examples from each system before agreeing a common format ([comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20409050), [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20409459)).
 - Where shared fixtures and the fixture index live.
-- How to keep a signed attestation and its verification key as a fixed fixture after the attestation expires, so that historical verification stays separate from acceptance for a new decision ([comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20409461)).
+- How to keep a signed attestation and its verification key as a fixed fixture after the attestation expires, so that historical verification stays separate from acceptance for a new decision ([comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20409461)). @kenneives [suggests](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20410475) keeping the signed statement, the public key pinned by its thumbprint, the package file and the retrieval time.
 - Whether terms such as the absence states or consulted, declared and verified become vocabulary proposals, which the [vocabulary repository](https://github.com/NOSAI-Federation/agent-governance-vocabulary) decides by its own process.
 - How consumer results are compared: classifications alone, or the reasons behind each outcome as well ([comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20409459)).
 
 ## 7. Experiment results
 
-Each consumer records its results before seeing the others', then links them here. Agreement, disagreement and cases a consumer could not evaluate are all kept.
+For each run, record whether the consumer committed to its results before comparison and whether the expected outcomes were available before evaluation. Preserve agreements, disagreements and cases the consumer could not evaluate.
 
-| Fixture set | Producer | Consumer | Result | Recorded before comparison | Link |
-|---|---|---|---|---|---|
-| AliceLabs wrong-revision cases (six) | AliceLabs | Default Settlement | pending | | |
-| AliceLabs wrong-revision cases (six) | AliceLabs | APS | results recorded, awaiting joint comparison | yes, SHA-256 commitment posted before comparison | [commitment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20409914) |
+| Fixture set | Producer | Consumer | Outcome | Committed before comparison | Expected outcomes before evaluation | Links |
+|---|---|---|---|---|---|---|
+| AliceLabs wrong-revision cases (six) | AliceLabs | Default Settlement | 1 established, 1 contradicted, 4 not established | Yes, SHA-256 commitment posted before either result was published | An advisor had reviewed the package, including its expected outcomes. Default Settlement reported that the evaluation team did not read them | [commitment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20412244), [results and comparison](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20413922) |
+| AliceLabs wrong-revision cases (six) | AliceLabs | APS | 1 supported, 1 contradicted, 2 insufficient, 2 not evaluated | Yes, SHA-256 commitment posted before comparison | Available. The package included them ([comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20407747)). APS reported recording its results before reading AliceLabs' results | [commitment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20409914), [results](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20412860) |
+| AliceLabs [fixtures v1.0.0](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20425059) (six) | AliceLabs | APS | 1 supported, 1 contradicted, 2 insufficient, 2 not evaluated | No prior commitment reported | Visible before the run | [results](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20426830) |
+
+The consumers reported agreement on their conclusions in the first round, although several negative controls used different inputs. This does not establish agreement on identical fixtures. Version 1.0.0 provides a fixed set of input files for subsequent consumer runs.
