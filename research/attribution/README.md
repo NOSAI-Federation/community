@@ -54,7 +54,7 @@ Corrections are welcome by pull request. If your proposal is described wrongly, 
 | UIBC | Published, version 0.1, self-declared, with a section on what its author cannot establish | [inventory](https://github.com/zhaoxinghua09-cell/nosai-attribution-evidence/blob/1fa2a3f526ee2bddce66c62a74ba603a548b757c/uibc-provenance-inventory.md), [post](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20421622) |
 | HORIZON SHIELD | Offered | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20406788) |
 | proofbundle | Offered | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20408458) |
-| REMORA | Dated list of its own provenance work, posted by its author | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20410693) |
+| REMORA | Published v1.1, self-declared review draft | [inventory](https://github.com/darklordVirtual/REMORA-research/blob/6c9ec7266289988849aec109b87c7b520e7ee654/provenance/REMORA-ATTRIBUTION-INVENTORY-v1.md), [post](https://github.com/NOSAI-Federation/community/pull/15#issuecomment-7748802738) |
 
 ## 6. Open questions for the group
 
