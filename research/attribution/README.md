@@ -55,6 +55,7 @@ Corrections are welcome by pull request. If your proposal is described wrongly, 
 | HORIZON SHIELD | Offered | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20406788) |
 | proofbundle | Offered | [comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20408458) |
 | REMORA | Published v1.1, self-declared review draft | [inventory](https://github.com/darklordVirtual/REMORA-research/blob/6c9ec7266289988849aec109b87c7b520e7ee654/provenance/REMORA-ATTRIBUTION-INVENTORY-v1.md), [post](https://github.com/NOSAI-Federation/community/pull/15#issuecomment-7748802738) |
+| KVRM | Published v1, self-declared review draft, not independently reviewed. Markdown SHA-256 `eb6928a2e2657b419d55aec9adf97d945550eadc027ac943cea736db7ed3e2df`, JSON SHA-256 `568d3ee11b6c532c1def9cbf218d73754a0705f25817fd4ef5bd66b2e341b91b` | [inventory](https://github.com/robertcprice/KVRM/blob/e77d987aba6410faab29f9f8b543329f1f7b2642/docs/attribution/KVRM-ATTRIBUTION-INVENTORY-v1.md), [JSON](https://github.com/robertcprice/KVRM/blob/e77d987aba6410faab29f9f8b543329f1f7b2642/docs/attribution/KVRM-ATTRIBUTION-INVENTORY-v1.json), [post](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20515896) |
 
 ## 6. Open questions for the group
 
