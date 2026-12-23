@@ -2,7 +2,7 @@
 
 Status: proposed format from [discussion #14](https://github.com/NOSAI-Federation/community/discussions/14). Suggest changes by pull request.
 
-Use one shared record when projects check each other’s work or evaluate the same inputs. Copy [TEMPLATE.md](TEMPLATE.md) to start. The [HORIZON SHIELD and Default Settlement example](horizon-shield-default-settlement.md) shows how to record a reassessment while leaving room for the other participant’s contribution.
+Use one shared record when projects check each other’s work or evaluate the same inputs. Copy [TEMPLATE.md](TEMPLATE.md) to start. The [HORIZON SHIELD and Default Settlement example](horizon-shield-default-settlement.md) shows a reassessment, and two participants’ assessments kept separate in one record.
 
 A record says who checked what, against which exact inputs, by what method, with what result, and what that result does not establish. It links each participant's original assessment and does not replace it. If a record and an original assessment differ, the original shows what the participant reported.
 
