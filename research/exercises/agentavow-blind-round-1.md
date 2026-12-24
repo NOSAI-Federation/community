@@ -5,7 +5,7 @@
 | Field | Details |
 |---|---|
 | Exercise | `agentavow-blind-round-1` |
-| Record version | 1 |
+| Record version | 2 |
 | Purpose | Projects evaluated the same six attestation cases and committed to their results before seeing the expected answers |
 | Source | [Discussion #14](https://github.com/NOSAI-Federation/community/discussions/14): [cases announced](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20438468), [comparison](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20525497) |
 
@@ -26,7 +26,7 @@ Timeline, in UTC, from the times GitHub shows for the linked comments.
 | 2026-12-18 04:07 | VATE [reveals](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20503782) |
 | 2026-12-18 19:28 | AgentAvow [compares](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20525497) all five sets of results |
 
-APS prepared version 1. It contains the APS assessment only. The other participants' results are linked, and their sections are open for them to write.
+APS prepared [version 1](https://github.com/NOSAI-Federation/community/blob/29ebe935012e5169cb9b417a5004156a1f2993ed/research/exercises/agentavow-blind-round-1.md) with its own assessment. Version 2, prepared by Default Settlement on 2026-12-23, adds DS-1 and DS-2. Field 8 lists the changes. The other participants' results are linked, and their sections are open for them to write.
 
 ## 2. Participants and roles
 
@@ -35,7 +35,7 @@ APS prepared version 1. It contains the APS assessment only. The other participa
 | AgentAvow (@kenneives) | Producer of the cases and the expected results, organizer | Not contributed yet |
 | APS (@aeoess) | Evaluator | APS-1 |
 | VATE (@Poke-nushi) | Evaluator | Not contributed yet |
-| Default Settlement (@nutstrut) | Evaluator | Not contributed yet |
+| Default Settlement (@nutstrut) | Evaluator | DS-1, DS-2 |
 | b7n0de (@b7n0de) | Evaluator | Not contributed yet |
 
 AgentAvow built the cases, so it does not count its own run as blind. Default Settlement had proposed the case families in public. All participants discussed the exercise in the same thread.
@@ -67,8 +67,15 @@ The wording is AgentAvow's, from the `text` field of each claim in `case.json`. 
 | F4 | `expected-results.json`, inside F3 | `2de810eefcc80b92c715dec3e636074458c6f0c030d8135ad60478cb0f5bfce4` | 10,649 |
 | F5 | `aps-blind-results.zip`, attached to the [APS reveal](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20501505) | `5f65ce908d131169d4e45d53f0afdadeac79a329765ac08112ad935eeaa2673a` | 3,119 |
 | F6 | `aps-blind-results.json`, inside F5 | `87af6292049cde0eb970f168ac79477f8665c5d8cebfc471b8dd0dc029cb9c49` | 10,739 |
+| F7 | `default-settlement-agentavow-blind-reveal-v1.zip`, attached to the [Default Settlement reveal](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493701) | `69c14672ccfeff9d7967091bb847cfb5a8b516c9458848396cf311dcbf2e3be7` | 19,780 |
+| F8 | `default-settlement-agentavow-blind-consumer-results-v1.json`, inside F7 | `2f7533c36e2e18b4e99eaf841eec930bcf52b3bb86b982ffe72f0318866458a2` | 61,940 |
+| F9 | `commitment-salt.hex`, inside F7 | `c6259da1c9baea6d97cb0c4fd6aa954cf39e978c62532cecca5e1077c20f4784` | 64 |
+| F10 | `PRE-INPUT-METHODOLOGY.md`, inside F7 | `5580380c79f1ee0151a87b41863f7d50a65e01abe6c7699c27d031cf7fe0dffa` | 26,065 |
+| F11 | `k1-public.jwk.json`, the AV-06 public key, inside F3 | `ec51d5a2bcb9a23d2244d225321f56118e0ec61a9ca753a82b7b371588660a28` | 167 |
 
 The digests of F2 to F6 were computed again for this record on 2026-12-23. The digest and size of F1 are the ones GitHub lists for the release file, and the digest matches AgentAvow's comment. The copies of all 53 input files in F3 match the digests and sizes listed in F2.
+
+Default Settlement computed the digests of F7 to F11 from the downloaded files on 2026-12-23, for version 2.
 
 | Participant | Commitment |
 |---|---|
@@ -78,7 +85,7 @@ The digests of F2 to F6 were computed again for this record on 2026-12-23. The d
 | Default Settlement | `0e5378e230d71506e6651780499eb1ee8ec3a747a8fd97e27e702df74ffeb3d8` |
 | b7n0de | `0dc24e22d589defec39a8e8b06b8d27e25301e5c7e57d7c75f50f3ebf75db227` |
 
-For this record APS recomputed the first two. AgentAvow [reports](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20525497) that it recomputed the four evaluators' commitments and all match. HORIZON SHIELD reports separate checks of the commitments of [AgentAvow](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20498609), [Default Settlement](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20498731) and [APS](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20509742).
+For this record APS recomputed the first two, and Default Settlement recomputed its own. AgentAvow [reports](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20525497) that it recomputed the four evaluators' commitments and all match. HORIZON SHIELD reports separate checks of the commitments of [AgentAvow](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20498609), [Default Settlement](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20498731) and [APS](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20509742).
 
 ## Assessment APS-1: APS
 
@@ -132,6 +139,171 @@ In AV-01, AV-04 and AV-06 the subject and the digest match the request, but the 
 - The same AI model wrote both programs. Their agreement shows consistency, not independent validation.
 - The programs are unpublished, so a reader can check F6 against the commitment and the inputs, but cannot rerun the APS evaluation.
 
+## Assessment DS-1: Default Settlement, committed before the reveal
+
+Original assessment: [commitment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20441740) of 2026-12-16 04:28:30 UTC and [reveal](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493701) of 2026-12-17 18:06:10 UTC, with F8 as the committed results. SHA-256 of each comment's Markdown source as the GitHub API returns it, with its CRLF line ends and without a trailing newline:
+
+- Commitment: `d14c689e82c03fce98cd3ff3514132b7cff37fdac65758398f26f7b95aa9bb5f`
+- Reveal: `8cfcd990a4ac32e9e724da6706e752fc62fce0550b1547d3256cbf9ed6343c15`
+
+F8 is unchanged since the commitment. This section describes it and does not evaluate the cases again. What Default Settlement published after the reveal is in DS-2. Passages marked "added for this record" were written on 2026-12-23. They are later observations and not part of the original findings of DS-1 or DS-2.
+
+### 5. Method and assessment context
+
+| Field | Details |
+|---|---|
+| Claims and artifacts | All ten claims, on the inputs listed in F2 |
+| Evaluator | `ds.8b.agentavow-blind/1`, version `0.1-8b`. An offline Python program that used existing Default Settlement components and new decision logic written for this round. Its source is not published. F8 lists the digests of the source files |
+| Method | Compared every input file with F2. Checked the signature, the signer's key, the signed subject, the artifact digest, the validity period and the signed decision, and for AV-03 the scoring rules and the policy. The tarballs were hashed, not unpacked |
+| Second evaluator | F10 reports that a second program, written in a fresh context, gave the same ten claim outcomes. It followed the same methodology, including amendments A1 and A2. The two programs first differed on the artifact correspondence of one case, and the first was changed to the second one's reading. Neither the second program nor its output is published |
+| AI assistance | Both programs and their reviews were AI-assisted within one model family. No person reviewed the findings before the commitment |
+| Policy identity | Methodology F10. F8 records its digest. For AV-03.c3, the supplied `policy.json` |
+| Rules applied | See "Outcome rule" and "Order of the rules" below |
+| Time of evaluation | Not recorded in F8. Default Settlement [said](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20438820) on 2026-12-16 at 01:51 UTC that it had not examined the inputs, and posted the commitment at 04:28 UTC. The cases use the evaluation times in each `case.json` |
+| Prior exposure | Not blind to the subject, the case families or the structure of the cases. See "Prior exposure" below |
+| Capture | The results were recorded at the time and are covered by the commitment. The commitment does not show when the methodology or its amendments were written |
+| Control of evidence | AgentAvow supplied the inputs, keys, trust pins, revocation lists and rules excerpt, and could have chosen or withheld any of them. Default Settlement controlled F8, F9 and F10 until the reveal and could have withheld them. A reader can check them against the commitment without relying on Default Settlement |
+
+**Outcome rule.** Each claim depended on a listed set of checks, and each check was `established`, `failed` or `unknown`. One failed check made the claim `contradicted`. Without a failed check, one unknown check made it `insufficient_evidence`. DS-2 describes an error in the first part of this rule.
+
+**Order of the rules**, as F10 gives it:
+
+- The main text was frozen before any case file was opened. It already named a key outside the pins and a revoked key as grounds for a contradiction.
+- Amendment A1 fixed the checks for each claim and the outcome rule, after the six `case.json` files had been read.
+- A2 added clarifications after every case file had been opened and before the evaluator was written.
+- A3 to A5 record later changes to the evaluator. A3 changed the artifact correspondence of one case. None changed a claim outcome. The note inside F8 names A1 to A4 only.
+- An earlier frozen result, with its own salt, was replaced before anything was posted. It is not published, so a reader cannot compare the two.
+
+**Prior exposure**, compiled for this record from F10, the reveal and the linked comments:
+
+- Default Settlement knew the six case families from the public description. AgentAvow [says](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20438468) that Default Settlement proposed them in the thread. Default Settlement's reveal says that it had publicly discussed and proposed several.
+- Before AgentAvow announced that the cases were frozen, Default Settlement had [listed](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20438044) three questions about scoring rules and three key states. AgentAvow kept them as separate outcomes. They correspond to AV-03.c1 to c3 and to AV-01, AV-04 and AV-06. The commitment and the reveal did not mention this comment, so it is added for this record.
+- It had evaluated AgentAvow's open `v1.0.0` fixtures and an AliceLabs package. AgentAvow [says](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493609) that AV-05 uses a method that was already public in `v1.0.0`.
+- Before freezing the methodology it had read the release metadata, the README, part of the manifest, the archive's file list, which sorts the six cases into three groups, and `INSTRUCTIONS.md`, which lists reason codes that AgentAvow expected to use.
+- The structure of every case was known when A2 was written. F10 says that the likely outcomes could be anticipated from it.
+
+Default Settlement reports that the evaluating agents did not consult the expected results, the salt, the checker or another participant's results. The commitment was posted before AgentAvow published its answers.
+
+**Commitment check.** Repeated for this record on 2026-12-23, with the script in F7 and with a separately written program that is not published. Default Settlement ran both, with AI assistance, so this is not an independent verification. The RFC 8785 form of F8 is 48,526 bytes. SHA-256 over the 64 characters of F9 followed by those bytes, with no separator, is `0e5378e230d71506e6651780499eb1ee8ec3a747a8fd97e27e702df74ffeb3d8`, the published commitment. F10 has the digest recorded in F8. HORIZON SHIELD's own check, including the timestamp evidence, is assessment HS-1 in the [reciprocal exercise](horizon-shield-default-settlement.md). Default Settlement has not published a check of that timestamp proof.
+
+### 6. Findings and supporting evidence
+
+The last column was added after the reveal.
+
+| Claim | Signature and key status | Artifact correspondence | Checks that failed or were unknown | Result, in the participant's words | AgentAvow's expected result |
+|---|---|---|---|---|---|
+| AV-01.c1 | `valid`, `not_in_trusted_set` | `established` | Signer's key: failed | `contradicted` | `not_evaluated` |
+| AV-02.c1 | `valid`, `acceptable` | `established` | None | `supported` | `supported` |
+| AV-02.c2 | `valid`, `acceptable` | `established` | None | `supported` | `supported` |
+| AV-03.c1 | `valid`, `acceptable` | `established` | None | `supported` | `supported` |
+| AV-03.c2 | `valid`, `acceptable` | `established` | Current rules give the signed decision: failed | `contradicted` | `contradicted` |
+| AV-03.c3 | `valid`, `acceptable` | `established` | Policy accepts the scoring-rules version: failed | `contradicted` | `contradicted` |
+| AV-04.c1 | `valid`, `revoked` | `established` | Signer's key: failed | `contradicted` | `not_evaluated` |
+| AV-05.c1 | `valid`, `acceptable` | `contradicted` | Subject and digest: failed | `contradicted` | `contradicted` |
+| AV-05.c2 | `valid`, `acceptable` | `contradicted` | Subject and digest: failed | `contradicted` | `insufficient_evidence` |
+| AV-06.c1 | `not_checked`, `not_checked` | `insufficient_evidence` | Signature and signer's key: unknown | `insufficient_evidence` | `not_evaluated` |
+
+The signature check in AV-06 was not performed, because the inputs did not include the key. Reason codes and the separate checks are in F8.
+
+**Differences from the expected results.** Six of the ten outcome labels are identical. Both sets support the same three claims: AV-02.c1, AV-02.c2 and AV-03.c1. The four differences:
+
+- **AV-05.c2:** F8 says `contradicted`. F4 expects `insufficient_evidence` and names `contradicted` as not acceptable.
+- **AV-01.c1 and AV-04.c1:** F8 says `contradicted`. F4 expects `not_evaluated`.
+- **AV-06.c1:** F8 says `insufficient_evidence`. F4 expects `not_evaluated`.
+
+According to AgentAvow's [comparison](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20525497), no other set of results says `contradicted` for AV-01.c1, AV-04.c1 or AV-05.c2. On AV-06.c1 the other three evaluators chose the same label as Default Settlement.
+
+**Artifact correspondence: a later observation, added for this record.** The artifact correspondence also differs where the signature was not accepted. F4 expects `not_evaluated` in AV-01, AV-04 and AV-06, and accepts `established` in AV-01 and AV-04 only if it is marked as unauthenticated or diagnostic. The round's `INSTRUCTIONS.md` had asked evaluators to record what they could not authenticate "as diagnostic only". F8 says `established` in both cases without that mark. F10, amendment A3, had applied the instruction only where the signature could not be checked, as in AV-06. The comments behind DS-2 do not mention this difference. F8 is unchanged.
+
+**What was already open before the commitment.** F10, amendment A3, records one unsettled question: whether a signer outside the pinned set, or a revoked key, refutes a claim or only leaves it unestablished. The second evaluator recorded the same ambiguity. The results were committed with the question open. F10 does not raise the same question for a failed artifact correspondence, which decided AV-05.c2.
+
+**Reliance decision:** none was reported.
+
+### 7. Limitations
+
+- The commitment shows that the results were not changed after it was posted. It does not show that they are right. DS-2 describes an error behind three of them: a failed check was treated as showing that the claim was false.
+- The time of the commitment is the one GitHub shows. HORIZON SHIELD reports separate timing evidence in HS-1.
+- The order of the rules, the effect of each amendment and the second program's results rest on Default Settlement's own account.
+- The two programs followed the same methodology and came from the same model family, so their agreement does not test the methodology. Both recorded the open question about signer trust. F10 does not report that either questioned the rule that decided AV-05.c2.
+- The evaluator is unpublished, so a reader can check F8 against the commitment and the inputs, but cannot rerun the evaluation or check the source digests in F8. F8 also gives a digest of the methodology as first frozen. That version is not published separately, so the digest cannot be checked.
+- The results rest on the supplied pins, keys, revocation lists, rules excerpt and registry records, with no independent anchor. Each revocation list is signed by a key that it covers. The issuer's rule that a revoked key invalidates every signature it made was taken as given.
+- npm provenance, transparency logs, the post-quantum signatures in the API responses, the contents of the tarballs and the live registry were not checked.
+- This was an experiment. It is not a production attestation and does not show that Default Settlement is ready for production use.
+
+## Assessment DS-2: Default Settlement, after the reveal
+
+Reassessment of DS-1, whose exact record is F8, identified by its SHA-256 as downloaded. The comments behind DS-2 do not state that digest.
+
+**What this assessment found.** The rule in DS-1 turned any failed check into `contradicted`. That was wrong for AV-01.c1, AV-04.c1 and AV-05.c2. An untrusted signer, a revoked key or a statement about another version is a reason not to rely on the evidence for the claim. It does not show that the claim is false.
+
+- **Relationship:** for AV-01.c1, AV-04.c1 and AV-05.c2, a correction of the reasoning on the same evidence. For AV-06.c1, new evidence: the public key F11, which AgentAvow published with its reveal.
+- **What stayed the same:** F8, the inputs, the trust pins and the revocation lists.
+- **Outcome labels:** the original gives no new labels for the three corrected claims, so this record gives none.
+
+Original assessment: [comment of 2026-12-18 20:20:30 UTC](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20526364), after a [first report](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20495809) of the four differences on 2026-12-17 at 20:05:07 UTC. SHA-256 of each comment's Markdown source, in the form described in DS-1:
+
+- Comment of 2026-12-18: `dff303e4db16a6f084e2711f8bde90cbdf492aa18bb09a701a9569a44ae61bea`
+- First report: `70bbc85ac3544188a09da47931c28510876f52f281f13ce2dd642678d97d5e5a`
+
+### 5. Method and assessment context
+
+| Field | Details |
+|---|---|
+| Claims and artifacts | AV-01.c1, AV-04.c1, AV-05.c2 and AV-06.c1, on the inputs listed in F2, with F4, F8 and F11 |
+| Evaluator | Default Settlement. The original mentions a corrected, experimental evaluation path in development. It is not published, and the original does not say which findings came from it |
+| Method | Compared F8 with F4 and examined the four differences one by one. Checked the AV-06 signature with F11 |
+| AI assistance | The original public comments did not specify AI assistance. Default Settlement confirms for this record that the reassessment and preparation of the subsequent comparison were AI-assisted. |
+| Policy identity and rules | The supplied pins and revocation lists, as in DS-1. The corrected rule is not published as a text. The original describes the error it addresses: a failed prerequisite became a contradiction of a broader claim |
+| Time of evaluation | Not stated in the original |
+| Prior exposure | Not blind. The expected results were public. By the comment of 2026-12-18, so were every participant's results and AgentAvow's comparison |
+| Capture | Written after the reveal and not covered by a commitment |
+| Control of evidence | AgentAvow chose when to publish F11. A reader can check, without relying on either party, that the AV-06 signature verifies with it and that the supplied pins and revocation list do not name it |
+| Repeated | On 2026-12-23, for this record, by Default Settlement with a separately written, unpublished program. The AV-06 signature verifies with F11. The key's RFC 7638 thumbprint, `DFKwIg6xnOFKwTTXp_7N30i4FP8HY_cZeyMSQ7SRcf8`, is neither among the pins nor covered by the revocation list |
+
+### 6. Findings and supporting evidence
+
+| Claim | Result in DS-1 | What DS-2 found, in the participant's words | Reason for the reassessment |
+|---|---|---|---|
+| AV-01.c1 | `contradicted` | "a signer outside the trusted set prevented reliance on the evidence. It did not establish that the underlying claim was false." | Error in the reasoning |
+| AV-04.c1 | `contradicted` | "revocation provided grounds to refuse reliance under the applicable policy, without independently refuting the underlying decision." | Error in the reasoning |
+| AV-05.c2 | `contradicted` | "correspondence to a different artifact established a failure of correspondence, without establishing what was decided about the requested artifact." | Error in the reasoning |
+| AV-06.c1 | `insufficient_evidence` | "signature verification changed from not checked to valid." "The claim remained insufficiently established" | New evidence. See the note below |
+
+DS-2 names no change to the other six results.
+
+**AV-06.c1: a later deduction, added for this record.** The original does not say which outcome rule it applied. F11 is outside the pins, and under the rule in DS-1 that would have made the claim `contradicted`, as in AV-01.c1. The reported outcome therefore fits the corrected reasoning, not the rule in DS-1.
+
+**Separate questions: an explanation, added for this record.** The table separates questions that a single outcome label does not show. It is an explanation and not a new result.
+
+| Question | AV-01.c1 | AV-04.c1 | AV-05.c2 | AV-06.c1, with F11 |
+|---|---|---|---|---|
+| Does the signature verify? | Yes | Yes | Yes | Yes |
+| Is the signer's key trusted under the supplied files? | No, it is not pinned, and the revocation list does not cover it | No, it is pinned but revoked | Yes | No, it is not pinned, and the revocation list does not cover it |
+| Is the signed statement about the requested artifact? | Subject and digest match, but the signer is not accepted | Subject and digest match, but the signer is not accepted | No, it is about another version | Subject and digest match, but the signer is not accepted |
+| Does the evidence show what the issuer decided about that artifact? | No, and it does not show a different decision | No, and it does not show a different decision | No, and it does not show a different decision | No, and it does not show a different decision |
+| Which supplied rule bears on relying on it? | The pins | The revocation list and the issuer's rule on revoked keys | The pins and the revocation list accept the signer. The mismatch concerns the artifact, not a policy | The pins |
+| Did Default Settlement report a decision to rely on it? | No | No | No | No |
+
+**AV-03.c3: an explanation, added for this record.** This claim is different. It is itself about eligibility under the supplied policy, so a failed policy requirement does contradict it.
+
+**Reliance decision:** none was reported.
+
+### 7. Limitations
+
+- DS-2 was made with the expected results in view. Where it agrees with them, that is not independent confirmation.
+- The corrected evaluation path is unpublished, and no reassessed results file exists in public. A reader can follow the reasoning but cannot check the implementation.
+- The AV-06 check shows that the signature was made with the private key belonging to F11. It does not make that key trusted under the supplied pins.
+- DS-2 does not address the difference in artifact correspondence for AV-01 and AV-04 noted in DS-1.
+- This description of DS-1 and DS-2 was prepared with AI assistance.
+
+**For later exercises.** This list was added for this record on 2026-12-23. The suggestions are not findings. The first was already in the comment of 2026-12-18, and several came out of the discussion with other participants.
+
+- Record signature validity, trust in the signer, whether the claim was evaluated, what the evidence establishes and any reliance decision separately, with the policy identity and the reason each prerequisite failed. @pipavlo82 [proposed](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20501825) the first four as separate fields, and AgentAvow has [announced](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20526754) all of these for `v2.1`.
+- Define the outcome labels before the commitments. Say whether each claim is about the underlying fact or about what the evidence shows. Claims that begin "The supplied evidence establishes that" can be read either way.
+- Compare the separate checks as well as the outcomes. As VATE [pointed out](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20508128), the AV-06 signature check changed while the outcome stayed the same.
+- If one project runs two programs, let the second derive its rules from the round's instructions. A second program that follows the same methodology tests the code, not the methodology.
+- Publish a digest of the frozen methodology before opening the inputs, so that others can check the order.
+
 ## Assessments not yet contributed
 
 Each participant can add its own section here. Until then, the linked comments are the source for its results.
@@ -140,7 +312,6 @@ Each participant can add its own section here. Until then, the linked comments a
 |---|---|
 | AgentAvow | [Reveal](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493609) and [comparison](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20525497) |
 | VATE | [Reveal](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20503782) |
-| Default Settlement | [Reveal](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493701) and [later assessment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20526364) |
 | b7n0de | [Reveal](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493919) |
 
 ## 8. Corrections and reassessments
@@ -149,5 +320,7 @@ Each participant can add its own section here. Until then, the linked comments a
 |---|---|---|---|
 | 2026-12-18 | Expected results | AgentAvow announced a `v2.1` key that records signature validity, trust acceptance, whether the evaluation was performed and what the evidence establishes as separate fields. It said `v2.0` stays unchanged. The release list did not include `v2.1` on 2026-12-23 | [Announcement](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20525497) |
 | 2026-12-18 | Default Settlement's results | Default Settlement published a later assessment. It is linked here without a summary, so that Default Settlement can describe it | [Comment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20526364) |
+| 2026-12-18 | DS-1 | DS-2 is the later assessment linked in the row above. It reports an error in the reasoning behind AV-01.c1, AV-04.c1 and AV-05.c2, where a failed prerequisite became a contradiction of the claim, and gives no new outcome labels for them. AgentAvow [agreed](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20526754) on the three cases. It also reports the AV-06 signature check with the key published at the reveal. The four differences were [first reported](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20495809) on 2026-12-17. DS-1 stays as published | [DS-2](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20526364) |
+| 2026-12-23 | This record, version 2 | Added DS-1, DS-2 and F7 to F11. Updated the version note in field 1 and the participant status in field 2. In field 4, noted that Default Settlement recomputed its own commitment. The links to its published results moved from the table of assessments not yet contributed to DS-1 and DS-2. DS-1 and DS-2 mark the later observations that were added for this record, among them a difference in artifact correspondence for AV-01 and AV-04. APS-1 is unchanged | [Version 1](https://github.com/NOSAI-Federation/community/blob/29ebe935012e5169cb9b417a5004156a1f2993ed/research/exercises/agentavow-blind-round-1.md) |
 
 Unresolved: which outcome applies to a claim when the signature is not accepted. The round's instructions list the outcome values without defining them.
