@@ -2,6 +2,8 @@
 
 This repository holds the discussions of the [Federation of Neutral Open-Source AI Infrastructure](https://github.com/NOSAI-Federation), a group of independent open-source projects that build infrastructure for AI agents. It has no code. Go to [Discussions](https://github.com/orgs/NOSAI-Federation/discussions) to read or start a thread.
 
+Research notes that collect the proposals from a discussion live under [`research/`](research/). They record who proposed what and link each proposal to its comment. They are not decisions.
+
 ## Where to post
 
 | Category | Use it for |
