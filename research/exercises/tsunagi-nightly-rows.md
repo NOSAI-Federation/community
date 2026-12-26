@@ -1,6 +1,6 @@
-# Nightly rows on TSUNAGI: proposal
+# Nightly rows on TSUNAGI
 
-Status: proposal. Nothing described here runs yet. A row starts only after the project it concerns has read its row here and has not declined it.
+Status: agreed by all three projects. N3 has run since 23 December 2026 and N1 since 24 December 2026. N2 was agreed on 26 December 2026. A new row starts only after the project it concerns has explicitly agreed to it.
 
 [TSUNAGI](https://github.com/ogasurfproject-jpg/tsunagi) is a public board run by HORIZON SHIELD. Every night it fetches implementations from their own repositories, runs them in GitHub Actions and keeps what matched and what did not. This file describes three rows that would repeat exercises from [discussion #14](https://github.com/NOSAI-Federation/community/discussions/14), as offered [there](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20608220). It follows "Repeating an exercise" in the [README](README.md).
 
@@ -24,6 +24,10 @@ If the control run fails, the night says nothing about the project.
 | N1 | AgentAvow (@kenneives) | `verify.mjs` from the [v2.0.0-reveal](https://github.com/AgentAvow/nosai-attestation-fixtures/releases/tag/v2.0.0-reveal) release | `nosai-blind-round-2026-12-reveal.zip`, SHA-256 `77cead1197e68615093735a97b61cffffc4bd2600393afc00a559e7c206b5e26` | AV-01: signature `valid`, key `key_not_in_trusted_set`, claim `not_evaluated`. AV-06: signature `not_checked`, key `key_unavailable`, claim `not_evaluated`. AV-02 to AV-05 as in `expected-results.json` |
 | N2 | KVRM (@robertcprice) | `run_kvrm_reference.py`, which calls `kvrm_ai.receipt.verify_receipt` | [Fixture at `5a0ac2b2`](https://github.com/robertcprice/KVRM/tree/5a0ac2b2fc1e82c5c8115823d2ea406d3bef5981/docs/attribution/fixtures/kvrm-receiptos-v1), `expected_kvrm_results.json` SHA-256 `8ecf0a1406be9d00a90d1383f088b5c71bf6dc950a4d7e5169f523e7df907d96` | Runs 01 and 02 `PASS`, run 03 `FAIL_INTEGRITY`, and the four check states of each run |
 | N3 | ReceiptOS (@pipavlo82) | `check.py` and `audit.mjs` | [Package at `1691f0d0`](https://github.com/pipavlo82/erc8373-independent-review/tree/1691f0d0c8f945a222712d52d5bf03c1f001c54a/nosai-kvrm-receiptos-v1-20261220) | 01 `VERIFIED`, 02 `UNVERIFIABLE`, 03 `REFUTED`, and nine canonical files byte for byte |
+
+N1 stays on the v2.0.0-reveal round. A later AgentAvow round gets its own row, with its own inputs, expected results and `verify.mjs`.
+
+The expected results for N2 are those of the pinned control. From `d66aa46`, KVRM is expected to return `VERIFY_PARTIAL` for run 02 in the current run, with `selector_scores` still `never_ran`.
 
 N2 and N3 use the same receipt. Runs 01 and 02 stay together as a pair, because the top-level KVRM status is `PASS` in both and only the check states tell them apart. If `selector_scores` in run 02 ever changes from `never_ran`, the row shows it even when the status does not move.
 
