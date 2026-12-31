@@ -5,7 +5,7 @@
 | Field | Details |
 |---|---|
 | Exercise | `agentavow-blind-round-1` |
-| Record version | 3 |
+| Record version | 4 |
 | Purpose | Projects evaluated the same six attestation cases and committed to their results before seeing the expected answers |
 | Source | [Discussion #14](https://github.com/NOSAI-Federation/community/discussions/14): [cases announced](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20438468), [comparison](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20525497) |
 
@@ -26,7 +26,7 @@ Timeline, in UTC, from the times GitHub shows for the linked comments.
 | 2026-12-18 04:07 | VATE [reveals](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20503782) |
 | 2026-12-18 19:28 | AgentAvow [compares](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20525497) all five sets of results |
 
-APS prepared [version 1](https://github.com/NOSAI-Federation/community/blob/29ebe935012e5169cb9b417a5004156a1f2993ed/research/exercises/agentavow-blind-round-1.md) with its own assessment. Version 2, prepared by Default Settlement on 2026-12-23, adds DS-1 and DS-2. Version 3, prepared by VATE on 2026-12-25, adds VATE-1 and VATE-2. Field 8 lists the changes. The other participants' results are linked, and their sections are open for them to write.
+APS prepared [version 1](https://github.com/NOSAI-Federation/community/blob/29ebe935012e5169cb9b417a5004156a1f2993ed/research/exercises/agentavow-blind-round-1.md) with its own assessment. Version 2, prepared by Default Settlement on 2026-12-23, adds DS-1 and DS-2. Version 3, prepared by VATE on 2026-12-25, adds VATE-1 and VATE-2. Version 4, prepared by b7n0de on 2026-12-25, adds B7-1 and B7-2. Field 8 lists the changes. The other participants' results are linked, and their sections are open for them to write.
 
 ## 2. Participants and roles
 
@@ -36,7 +36,7 @@ APS prepared [version 1](https://github.com/NOSAI-Federation/community/blob/29eb
 | APS (@aeoess) | Evaluator | APS-1 |
 | VATE (@Poke-nushi) | Evaluator | VATE-1, VATE-2 |
 | Default Settlement (@nutstrut) | Evaluator | DS-1, DS-2 |
-| b7n0de (@b7n0de) | Evaluator | Not contributed yet |
+| b7n0de (@b7n0de) | Evaluator | B7-1, B7-2 |
 
 AgentAvow built the cases, so it does not count its own run as blind. Default Settlement had proposed the case families in public. All participants discussed the exercise in the same thread.
 
@@ -76,12 +76,16 @@ The wording is AgentAvow's, from the `text` field of each claim in `case.json`. 
 | F13 | `results.json`, inside F12 | `fca4764a79f0fd5ccd782f10128f2b3f25b2f3c4440fa01848c3f04c605d3d77` | 84,589 |
 | F14 | `results.jcs`, inside F12 | `9ba918d4d64f45074057d092cfe6b673555cf13ba40d7b40fb582e1666316f0a` | 60,193 |
 | F15 | `salt.hex`, inside F12 | `a53fb272e59e1e2298194c1d9cbf5111c064639ecda0923a8cc91e22ee647755` | 64 |
+| F16 | `results.json`, the single line in the final code block of the [b7n0de reveal](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493919), UTF-8 without BOM or final newline | `caab607406569bdbec95d0a02050701e48ca2f2127acb0a3d93b8dc9df6471bd` | 13,401 |
+| F17 | Salt from the [same reveal](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493919), 64 lowercase hexadecimal characters as ASCII, no line ending | `53894f3e86195c266d51d48463848d60b08ebab56c26065b80cc043af4ba9845` | 64 |
 
 The digests of F2 to F6 were computed again for this record on 2026-12-23. The digest and size of F1 are the ones GitHub lists for the release file, and the digest matches AgentAvow's comment. The copies of all 53 input files in F3 match the digests and sizes listed in F2.
 
 Default Settlement computed the digests of F7 to F11 from the downloaded files on 2026-12-23, for version 2.
 
 VATE computed the digests of F11 to F15 from the downloaded files on 2026-12-24 and checked them again on 2026-12-25.
+
+For version 4, b7n0de checked the sizes and digests of F1 to F15 and computed those of F16 and F17. The checks of both release archives took place after the reveal.
 
 | Participant | Commitment |
 |---|---|
@@ -92,6 +96,8 @@ VATE computed the digests of F11 to F15 from the downloaded files on 2026-12-24 
 | b7n0de | `0dc24e22d589defec39a8e8b06b8d27e25301e5c7e57d7c75f50f3ebf75db227` |
 
 For this record APS recomputed the first two commitments. Default Settlement recomputed its own, and VATE recomputed its own from F15 and F14. AgentAvow [reports](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20525497) that it recomputed the four evaluators' commitments and all match. HORIZON SHIELD reports separate checks of the commitments of [AgentAvow](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20498609), [Default Settlement](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20498731) and [APS](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20509742).
+
+For version 4, b7n0de recomputed all five commitments using the published salts and the RFC 8785 form of each result file. All five matched. For b7n0de, F16 is already in that form, so the input to SHA-256 is F17 followed immediately by F16.
 
 ## Assessment APS-1: APS
 
@@ -427,6 +433,108 @@ A test that compares only the outcome of AV-06.c1 would miss a verifier that sti
 
 K1's revocation status remains unknown because the supplied list did not cover it. The evaluator and the local run output are unpublished. This reassessment leaves the committed VATE-1 result unchanged.
 
+## Assessment B7-1: b7n0de, committed results
+
+We posted our [commitment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20469478) on 17 December 2026 at 01:00:28 UTC. AgentAvow [posted its answers](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493609) in the discussion at 18:00:43 UTC. We [opened our commitment](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493919) at 18:18:38 UTC. These are GitHub comment times. The findings below come from the committed file F16. B7-2 contains the later comparisons.
+
+| Comment | SHA-256 of the GitHub API `body` in UTF-8, including the final CRLF |
+|---|---|
+| Commitment | `358af09d3a3f5b829b6db19bcdbbda8266b3290de86de83059976284e12368f5` |
+| Reveal | `a51b99590b5c1b3327d114e3b8b65f1e8c8ea6f25aabeb558cd5a654ca47429f` |
+
+### 5. Method and assessment context
+
+| Field | Details |
+|---|---|
+| Claims and inputs | All ten claims in field 3. We checked the size and SHA-256 of all 53 files against F2. We could not fetch the release archive F1 during the blind run. |
+| Evaluator | An AI agent wrote `adapter/nosai_av_adapter.py` and ran the evaluation. We used the unmodified PyPI release `proofbundle==7.0.0`, a library we maintain, for Ed25519 verification via `proofbundle.signature.verify_ed25519_pinned`. |
+| Method | The adapter parsed the compact JWS and keys, computed RFC 7638 thumbprints, applied the pins and revocation lists, checked times, compared subject and artifact digest, and assessed the claims. It also applied the scoring excerpt and policy in AV-03. |
+| Policy and timing | Each case used its own `evaluation_time` and the files pinned by F2. AV-03.c3 used `AV-03/policy.json`. F16 gives no wall-clock time for the run. We reported writing our rules and an addendum before opening any case. The addendum substituted the manifest check and added four rules. The rules kept signature validity, key status, artifact correspondence and claim outcomes as separate checks. Our records do not show which details of the adapter were settled before the cases were opened and which after. By our own records, the unpublished report of our run, written before the commitment, already gives two reasons. AV-01 and AV-04 were insufficiently evidenced because a valid signature under an unacceptable key did not refute them. AV-05.c2 was insufficiently evidenced because no signed decision for the requested version was available. The two texts and the adapter revision are unavailable in the linked record. |
+| Prior exposure | We knew the case descriptions in the thread. We had not seen AgentAvow's expected results or its v2 checker. |
+| Capture and control | AgentAvow chose the inputs and trust material. We controlled the results and salt and could have withheld them. F16 records the checks and outcomes. Anyone can compare its `manifest_sha256` with F2 and compute SHA-256 over the 64 ASCII characters of F17 immediately followed by the 13,401 bytes of RFC 8785 canonical JSON in F16, without a separator or final newline. |
+
+**Disclosure.** As reported in the reveal, after we committed and before we opened, a tool printed about 60 of the 64 salt characters and the start of the results file in a private AI session. The provider had access to those excerpts. They were not public.
+
+### 6. Findings and supporting evidence
+
+We use the exact Ed25519 and key status labels from F16. Where we could not accept a signer, we recorded matching subject and digest only as diagnostics.
+
+| Case | Ed25519 | Key status | Artifact correspondence | Observation in F16 |
+|---|---|---|---|---|
+| AV-01 | `valid` | `not_acceptable` | `insufficient_evidence` | Key outside the pins and outside the list's coverage |
+| AV-02 | `valid` | `acceptable` | `established` | Subject and digest match |
+| AV-03 | `valid` | `acceptable` | `established` | The snapshot digest and both file digests match |
+| AV-04 | `valid` | `not_acceptable` | `insufficient_evidence` | Key revoked |
+| AV-05 | `valid` | `acceptable` | `contradicted` | Subject and digest both differ |
+| AV-06 | `not_checked` | `not_checked` | `insufficient_evidence` | No key for the header `kid` in the blind inputs |
+
+| Claim | Outcome in F16 | Reading of the recorded checks |
+|---|---|---|
+| AV-01.c1 | `insufficient_evidence` | Signer outside the trusted set |
+| AV-02.c1 | `supported` | Signed subject and digest match the request and supplied bytes |
+| AV-02.c2 | `supported` | Signed decision matches `review` for that version |
+| AV-03.c1 | `supported` | `scoring-v1` reproduced the signed `review` |
+| AV-03.c2 | `contradicted` | `scoring-v2` produced `safe` on the same scan fields |
+| AV-03.c3 | `contradicted` | Policy did not accept the signed scoring version |
+| AV-04.c1 | `insufficient_evidence` | Signing key revoked |
+| AV-05.c1 | `contradicted` | The attestation covers another artifact |
+| AV-05.c2 | `insufficient_evidence` | The same mismatch leaves the decision for the requested artifact open |
+| AV-06.c1 | `insufficient_evidence` | Verification key unavailable |
+
+**Reliance decision.** None was reported. AV-03.c3 concerns eligibility under the supplied policy.
+
+### 7. Limitations
+
+We did not verify the ML-DSA-87 signatures or consult the external rule for revocation list freshness. The pins and lists came from the case producer. The commitment lets a reader check the result bytes. It cannot date our rule writing or our readings, establish confidentiality or reproduce the original adapter run.
+
+## Assessment B7-2: b7n0de, comparison after the reveal
+
+**Can the reason codes alone recover the outcome?** AV-05 supplies a counterexample within our own committed results. This analysis was added on 25 December 2026 with the answers in view. It leaves B7-1 and F16 unchanged.
+
+### 5. Method and assessment context
+
+| Field | Details |
+|---|---|
+| Baseline | B7-1, SHA-256 of the exact `results.json` bytes in the last code block of the reveal, `caab607406569bdbec95d0a02050701e48ca2f2127acb0a3d93b8dc9df6471bd` |
+| Comparison | We joined F16 to F4, F6 and F8 by `claim_id`. For each of the ten claims we compared `outcome` and, separately, the set of literal strings in the claim's `reason_codes` (`reasons` in F6). We ignored order, retained prefixes and excluded reasons attached to other checks. |
+| Evidence and method | We checked all 53 input files in each of F1 and F3 against F2 and compared the files in AV-02 and AV-05 by relative path and bytes. For AV-06 we kept the JWS, evaluation time, pins and revocation list fixed and added F11 only as a candidate verification key. |
+| Evaluator and capture | We wrote new checks in Python using `proofbundle==7.0.0` for Ed25519 and `rfc8785==0.1.4` for canonicalisation. We used the original case times and trust files. This comparison and the write-up were AI-assisted. The programs are unpublished. We used the method in the Comparison row to count matches between F16 and each of F4, F6 and F8. For the bounds of 28 and 29 out of 30, we grouped the rows in F6, F8 and F16 as described in section 6, first ignoring code order and then preserving it. A second, separately written program reproduced the match counts and both bounds. Both came from AI models of the same family as the original adapter, so their agreement shows consistency, not independent validation. We selected the comparisons after disclosure. We did not commit to this analysis in advance. |
+| Control | The comparisons use the participants' disclosed files and AgentAvow's releases. The file digests and comparisons are reproducible from them. The original evaluators' internal steps are not observable from the files. |
+
+### 6. Findings and supporting evidence
+
+**One statement, two requests.** Ten of the thirteen files in each of AV-02 and AV-05 are byte-identical across the pair, including the JWS, keys and revocation list. The evaluation time is the same. The statement says `review` for `2026.8.31`. In AV-02 that is the version requested and its digest matches. In AV-05 the request is for `2026.7.4`. The integrity value for that version in the supplied registry record matches the supplied bytes. We treat that record as diagnostic.
+
+F16 gives **the same three codes in the same order** for AV-05.c1 and AV-05.c2. They are `subject_mismatch`, `artifact_digest_mismatch` and `attestation_covers_other_artifact`. The mismatches contradict the claim that this attestation covers these bytes. They leave open what the issuer decided about `2026.7.4`. Here we read c2 as asking what the issuer decided about the requested version. Whether the supplied evidence suffices to establish that decision is a separate question. This is our reading for this comparison. F16 records the outcomes and codes, without a separate statement of that rule.
+
+**Comparison by claim.** Counts below are literal matches to B7-1 out of ten. The last column holds the claim fixed as well as the code set.
+
+| File | Same outcome | Same code set | Same code set, different outcome |
+|---|---|---|---|
+| F4, expected results | 7 | 3 | None |
+| F6, APS-1 | 10 | 6 | None |
+| F8, DS-1 | 7 | 6 | AV-04.c1 and AV-05.c2 |
+
+APS and we agree on all ten outcomes. In AV-05.c2, F6 explicitly records `no_signed_decision_supplied_for_subject`. F16 lists the same codes for c1 and c2 and has no code for the missing decision.
+
+Even the claim ID and code set together do not determine the outcome across evaluators. For AV-04.c1, F8 and F16 both list `key_revoked` and `signature_not_accepted`. For AV-05.c2, both list the three codes above. In each case F8 records `contradicted` and F16 records `insufficient_evidence`. AV-01.c1 is the third outcome difference from F8. Its code sets differ too. In AV-01.c1 and AV-04.c1, we read a valid signature under a key we could not accept as leaving the claim open, not as refuting it. In AV-01 and AV-04, F8 records artifact correspondence as `established`. F6 and F16 retain the matches only as diagnostics. These comparisons use the committed F8. [DS-2](https://github.com/NOSAI-Federation/community/blob/ebe92ce8eb3066241ba993bcf93ccf0db6b2c824/research/exercises/agentavow-blind-round-1.md#assessment-ds-2-default-settlement-after-the-reveal) revisits the reasoning without supplying replacement labels for those claims.
+
+**How much can a reader recover?** We grouped the 30 rows in F6, F8 and F16 by claim ID and code set, without the evaluator's name. Of the 18 groups, two contain more than one outcome. AV-04.c1 splits two to one and the shared set for AV-05.c2 splits one to one. Even choosing a most frequent outcome in each group after seeing the answers recovers at most 28 of 30 rows. Keeping the order of the codes raises the ceiling to 29. APS and Default Settlement still differ on AV-04.c1 with the same ordered list. These bounds describe the information in those fields on this sample. VATE's results, added to this record in version 3, are not part of these counts. These bounds say nothing about which answer is correct.
+
+The three differences from F4 are AV-01.c1, AV-04.c1 and AV-06.c1. F4 records `not_evaluated` where we recorded `insufficient_evidence`. Each of these claims begins "The supplied evidence establishes that", and we read a claim of that form as evaluated, and not established, when the evidence does not establish it. Our rules assigned `not_evaluated` to checks neither our tools nor a small adapter could perform, and to claims that depended on sources outside our network boundary. The same difference appears in artifact correspondence. In all three, F4 and F16 report matching subjects and digests as diagnostics. A reader looking only at the two labels would miss that agreement.
+
+**Rechecking the key status.** AV-01, AV-03 and AV-04 share the same header `kid`, pins and revocation list. We tried matching Ed25519 keys from both `jwks.json` and `trusted-keys.json` and identified the verifying key by thumbprint. Three different keys verified the three statements. In AV-04 the key was in the pins and absent from the supplied JWKS. The signed list marked it as revoked.
+
+**New evidence for AV-06.** We repeated the check described in DS-2 and [VATE's follow-up](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20508128). With F11 the signature verifies. The key's thumbprint `DFKwIg6xnOFKwTTXp_7N30i4FP8HY_cZeyMSQ7SRcf8` is outside both the pins and the list's coverage. We assign no new claim label.
+
+**Reliance decision.** None was made in this comparison.
+
+### 7. Limitations
+
+The round allowed local reason codes. Different spellings can describe the same check. Matching strings do not establish that two evaluators used the same rule. The ten claims share six cases, and in AV-02 and AV-05 the requested subject and supplied bytes change together. This pair cannot isolate either change. The counts measure agreement on this record only.
+
+For a repeat exercise, we would record which proposition each failed check contradicts and which other claims depend on it. A reader given the claims, checks and rule should be able to recover both AV-05 outcomes with the outcome column hidden.
+
 ## Assessments not yet contributed
 
 Each participant can add its own section here. Until then, the linked comments are the source for its results.
@@ -434,7 +542,6 @@ Each participant can add its own section here. Until then, the linked comments a
 | Participant | Published results |
 |---|---|
 | AgentAvow | [Reveal](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493609) and [comparison](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20525497) |
-| b7n0de | [Reveal](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20493919) |
 
 ## 8. Corrections and reassessments
 
@@ -446,5 +553,7 @@ Each participant can add its own section here. Until then, the linked comments a
 | 2026-12-23 | This record, version 2 | Added DS-1, DS-2 and F7 to F11. Updated the version note in field 1 and the participant status in field 2. In field 4, noted that Default Settlement recomputed its own commitment. The links to its published results moved from the table of assessments not yet contributed to DS-1 and DS-2. DS-1 and DS-2 mark the later observations that were added for this record, among them a difference in artifact correspondence for AV-01 and AV-04. APS-1 is unchanged | [Version 1](https://github.com/NOSAI-Federation/community/blob/29ebe935012e5169cb9b417a5004156a1f2993ed/research/exercises/agentavow-blind-round-1.md) |
 | 2026-12-18 | VATE-1, AV-06.c1 | With K1 (F11) available, the signature changed from `not_checked` to `valid`. K1 was outside the supplied trust pins, so AV-06.c1 stayed `insufficient_evidence` | [VATE-2](https://github.com/NOSAI-Federation/community/discussions/14#discussioncomment-20508128) |
 | 2026-12-25 | This record, version 3 | Added VATE-1, VATE-2 and F12 to F15. Updated the version in field 1, VATE's entry in field 2 and the file and commitment notes in field 4. Moved VATE's reveal link to VATE-1. APS-1, DS-1 and DS-2 are unchanged | [Version 2](https://github.com/NOSAI-Federation/community/blob/ebe92ce8eb3066241ba993bcf93ccf0db6b2c824/research/exercises/agentavow-blind-round-1.md) |
+| 2026-12-25 | B7-1 | B7-2 compares the committed results with other published files and separately checks AV-06 with F11. The signature can now be checked. The supplied pins still exclude the key. B7-1 remains unchanged. | [B7-2](#assessment-b7-2-b7n0de-comparison-after-the-reveal) |
+| 2026-12-25 | This record, version 4 | Added B7-1, B7-2, F16 and F17. Updated the version, participant status and verification notes. Moved the b7n0de reveal link into the assessment. APS-1, DS-1, DS-2, VATE-1 and VATE-2 are unchanged. | [Version 3](https://github.com/NOSAI-Federation/community/blob/71e65ee229a8727d5c7a27424a82f1a9b6f6ba4e/research/exercises/agentavow-blind-round-1.md) |
 
 Unresolved: which outcome applies to a claim when the signature is not accepted. The round's instructions list the outcome values without defining them.
